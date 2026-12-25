@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktiver Bildschirm-Zoo</title>
+    <!-- Ausgelagerte Styles (behebt u. a. den alten CSS-Kommentar-Fehler) -->
+    <link rel="stylesheet" href="zoo-styles.css">
+</head>
+<body>
+
+<!-- Nachthimmel & Schnee-Ebenen (liegen hinter bzw. unter der Tier-Bühne) -->
+<div id="nacht-himmel"><div class="vollmond"></div></div>
+<div id="schnee-container"></div>
+
+<div class="container">
+    <header>
+        <h1>🐾 Interaktiver Bildschirm-Zoo</h1>
+        <p class="subtitle">Wähle ein Tier aus, um es sofort loszuschicken – und tippe es unterwegs an!</p>
+    </header>
+
+    <div class="toolbar">
+        <button type="button" class="btn-random" onclick="zufallsTierStarten()">🎲 Zufalls-Tier</button>
+
+        <!-- Auswahlfeld für Kulissen / Hintergründe -->
+        <select id="welt-auswahl" class="zoo-select welt-select" onchange="weltWechseln(this.value)">
+            <option value="sommer">☀️ Sommerhimmel</option>
+            <option value="nacht">🌙 Sternennacht</option>
+            <option value="urwald">🌴 Urwald-Lichtung</option>
+            <option value="lappland">🏔️❄️ Lappland (Blaueis)</option>
+            <option value="tiefsee">🌊🐠 Tiefsee-Ozean</option>
+            <option value="weltraum">🚀👽 Weltraum & Mond</option>
+            <option value="western">🤠🌵 Wilder Westen</option>
+            <option value="weihnachten">🎄✨ Heiligabend (Interaktiver Baum)</option>
+        </select>
+
+        <!-- Auswahlfeld für Tier-Gruppen & Paraden (schalten auf Wunsch auch den Hintergrund um) -->
+        <select id="gruppen-auswahl" class="zoo-select" onchange="gruppeAuswaehlen(this)">
+            <option value="">🎪 Gruppen & Parade ...</option>
+            <option value="parade">🎪 Zoo-Parade (Alle!)</option>
+            <option value="weihnacht">🎄✨ Weihnachtsnacht</option>
+            <option value="lappland">❄️🦌 Lappland-Expedition</option>
+            <option value="urwald">🌴🐒 Urwald-Lichtung</option>
+            <option value="afrika">🦁🦒 Afrika-Safari</option>
+            <option value="haustiere">🐕🐈‍⬛ Haustier-Bande</option>
+            <option value="krabbler">🕷️🐞 Krabbel-Alarm</option>
+            <option value="tiefsee">🌊🐙 Tiefsee-Expedition</option>
+            <option value="weltraum">🛸👽 Weltraum-Mission</option>
+            <option value="western">🤠🐍 Wilder Westen</option>
+        </select>
+
+        <button type="button" id="btn-schnee" class="btn-tool" onclick="schneeUmschalten()">❄️ Schnee an</button>
+        <button type="button" id="btn-wiese" class="btn-tool" onclick="wieseUmschalten()">🌱 Wiese ausblenden</button>
+        <button type="button" class="btn-tool" onclick="alleAufraeumen()">🧹 Aufräumen</button>
+    </div>
+
+    <!-- Ausgelagerter Seitenzähler wird über data-* konfiguriert -->
+    <div class="zaehler-box">Aufrufe: <strong id="zaehler-anzeige">Lade...</strong></div>
+    <script
+        src="besucher-zaehler.js"
+        data-target="zaehler-anzeige"
+        data-namespace="hsswfauna"
+        data-key="startseite"
+        data-base-url="https://abacus.jasoncameron.dev"
+        data-author-param="ich_bin_der_autor"
+        data-author-secret="geheim123">
+    </script>
+
+    <!-- Hier baut das Skript unten die Karten für alle registrierten Tiere auf -->
+    <div id="zoo-grid" class="zoo-grid"></div>
+</div>
+
+
+<script src="krabbler-engine.js"></script>
+<script src="tier-beschreibungen.js"></script>
+<script src="floating-menu.js"></script>
+
+<script src="hintergrund-gras.js"></script>
+<script src="nachthimmel.js"></script>
+<script src="taghimmel.js"></script>
+<script src="lappland-kulisse.js"></script>
+<script src="tiefsee-kulisse.js"></script>
+<script src="urwald-kulisse.js"></script>
+<script src="weihnachten-kulisse.js"></script>
+<script src="weltraum-kulisse.js"></script>
+<script src="western-kulisse.js"></script>
+
+
+<script src="tier-ameisen.js"></script>
+<script src="tier-banksy.js"></script>
+<script src="tier-drache.js"></script>
+<script src="tier-kaefer.js"></script>
+<script src="tier-spinne.js"></script>
+<script src="tier-ufo.js"></script>
+
+
+
+<!-- Engine, Hintergrund-Wiese, Kulissen & alle Tier-Module -->
+<!--
+<script src="tier-kugelspinne.js"></script>
+<script src="tier-kreuzspinne.js"></script>
+<script src="tier-vogelspinne.js"></script>
+<script src="tier-springspinne.js"></script>
+<script src="tier-kakerlake.js"></script>
+<script src="tier-schmetterling.js"></script>
+<script src="tier-raupe.js"></script>
+<script src="tier-schnecke.js"></script>
+<script src="tier-frosch.js"></script>
+<script src="tier-maus.js"></script>
+<script src="tier-panda.js"></script>
+<script src="tier-giraffe.js"></script>
+<script src="tier-elefant.js"></script>
+<script src="tier-loewe.js"></script>
+<script src="tier-igel.js"></script>
+<script src="tier-bretone.js"></script>
+<script src="tier-katze-schwarz.js"></script>
+<script src="tier-katze-weiss.js"></script>
+<script src="tier-hexe.js"></script>
+<script src="tier-gaense.js"></script>
+<script src="tier-maulwurf.js"></script>
+<script src="tier-pinguin.js"></script>
+<script src="tier-oktopus.js"></script>
+<script src="tier-biene.js"></script>
+<script src="tier-weihnachtsmann.js"></script>
+
+<script src="tier-cowboy.js"></script>
+<script src="tier-klapperschlange.js"></script>
+
+<script src="tier-tarzan.js"></script>
+<script src="tier-jane.js"></script>
+<script src="tier-affe.js"></script>
+<script src="tier-cheeta.js"></script>
+<script src="tier-elch.js"></script>
+<script src="tier-rentier.js"></script>
+<script src="tier-schneefuchs.js"></script>
+<script src="tier-eisbaer.js"></script>
+<script src="tier-clownfisch.js"></script>
+<script src="tier-qualle.js"></script>
+<script src="tier-qualle1.js"></script>
+<script src="tier-qualle2.js"></script>
+<script src="tier-schildkroete.js"></script>
+<script src="tier-alien.js"></script>
+<script src="tier-astronaut.js"></script>
+<script src="tier-rakete.js"></script>
+<script src="tier-iss.js"></script>
+
+<script src=""></script>
+<script src=""></script>
+<script src=""></script>
+<script src=""></script>
+<script src=""></script>
+
+
+-->
+<script>
+(function () {
+    'use strict';
+
+    /* =====================================================================
+       1. VARIABLEN & GRUPPEN-KONFIGURATION (alles gesammelt am Anfang)
+       ===================================================================== */
+    var schneeTimer = null;
+    var paradeTimerIds = [];
+    var WELT_KLASSEN = [
+        'nachtmodus', 'urwaldmodus', 'lapplandmodus',
+        'tiefseemodus', 'weltraummodus', 'westernmodus', 'weihnachtsmodus'
+    ];
+
+/* =====================================================================
+   ZENTRALE WELT-KONFIGURATION (Single Source of Truth)
+   Schlüssel = Wert aus <select id="welt-auswahl">
+   klasse    = exakte CSS-Klasse auf <body>, die die Kulisse einblendet
+   ===================================================================== */
+var WELTEN_KONFIG = {
+    sommer:      { klasse: null },
+    nacht:       { klasse: 'nachtmodus' },
+    urwald:      { klasse: 'urwaldmodus' },
+    lappland:    { klasse: 'lapplandmodus' },
+    tiefsee:     { klasse: 'tiefseemodus' },
+    weltraum:    { klasse: 'weltraummodus' },
+    western:     { klasse: 'westernmodus' },
+    weihnachten: { klasse: 'weihnachtsmodus' } // Passend zu weihnachten-kulisse.js
+};
+
+/* Gruppen verweisen nur noch auf denselben Welt-Schlüssel wie das Dropdown */
+var GRUPPEN_KONFIG = {
+    haustiere: {
+        namen: ['Bretone', 'Schwarze Katze', 'Weiße Glückskatze', 'Spitzmaus'],
+        welt: 'sommer',
+        schnee: false
+    },
+    krabbler: {
+        namen: ['Spinne', 'Kugelspinne', 'Kreuzspinne', 'Vogelspinne', 'Kakerlake'],
+        welt: 'sommer',
+        schnee: false
+    },
+    afrika: {
+        namen: ['Giraffe', 'Elefant', 'Löwe'],
+        welt: 'sommer',
+        schnee: false
+    },
+    weihnacht: {
+        namen: ['Banksy-Mädchen', 'Weihnachtsmann', 'Bretone', 'Schwarze Katze', 'Weiße Glückskatze'],
+        welt: 'weihnachten',
+        schnee: true
+    },
+    tiefsee: {
+        namen: ['Oktopus', 'Clownfische', 'Leucht-Qualle', 'Leucht-Qualle1', 'Leucht-Qualle2', 'Meeresschildkröte'],
+        welt: 'tiefsee',
+        schnee: false
+    },
+    urwald: {
+        namen: ['Tarzan', 'Jane', 'Cheeta', 'Schimpanse', 'Löwe', 'Elefant', 'Giraffe'],
+        welt: 'urwald',
+        schnee: false
+    },
+    lappland: {
+        namen: ['Elch', 'Rentier', 'Schneefuchs', 'Eisbär', 'Kaiserpinguin'],
+        welt: 'lappland',
+        schnee: true
+    },
+    weltraum: {
+        namen: ['Mond-Alien', 'Astronaut', 'UFO', 'Weltraum-Rakete', 'Raumstation ISS', 'Fliegende Hexe'],
+        welt: 'weltraum',
+        schnee: false
+    },
+    western: {
+        namen: ['Cowboy', 'Klapperschlange', 'Vogelspinne'],
+        welt: 'western',
+        schnee: false
+    }
+};
+
+
+    /* Zentrale Gruppen-Definition: Tiere + optionaler Hintergrund + Schnee */
+/*
+    var GRUPPEN_KONFIG = {
+        haustiere: {
+            namen: ['Bretone', 'Schwarze Katze', 'Weiße Glückskatze', 'Spitzmaus'],
+            welt: 'sommer',
+            schnee: false
+        },
+        krabbler: {
+            namen: ['Spinne', 'Kugelspinne', 'Kreuzspinne', 'Vogelspinne', 'Kakerlake'],
+            welt: 'sommer',
+            schnee: false
+        },
+        afrika: {
+            namen: ['Giraffe', 'Elefant', 'Löwe'],
+            welt: 'sommer',
+            schnee: false
+        },
+        weihnacht: {
+            namen: ['Banksy-Mädchen', 'Weihnachtsmann', 'Bretone', 'Schwarze Katze', 'Weiße Glückskatze'],
+            welt: 'weihnachten',
+            schnee: true
+        },
+        tiefsee: {
+            namen: ['Oktopus', 'Clownfische', 'Leucht-Qualle', 'Leucht-Qualle1', 'Leucht-Qualle2', 'Meeresschildkröte'],
+            welt: 'tiefsee',
+            schnee: false
+        },
+        urwald: {
+            namen: ['Tarzan', 'Jane', 'Cheeta', 'Schimpanse', 'Löwe', 'Elefant', 'Giraffe'],
+            welt: 'urwald',
+            schnee: false
+        },
+        lappland: {
+            namen: ['Elch', 'Rentier', 'Schneefuchs', 'Eisbär', 'Kaiserpinguin'],
+            welt: 'lappland',
+            schnee: true
+        },
+        weltraum: {
+            namen: ['Mond-Alien', 'Astronaut', 'UFO', 'Weltraum-Rakete', 'Raumstation ISS', 'Fliegende Hexe'],
+            welt: 'weltraum',
+            schnee: false
+        },
+        western: {
+            namen: ['Cowboy', 'Klapperschlange', 'Vogelspinne'],
+            welt: 'western',
+            schnee: false
+        }
+    };
+*/
+
+    /* =====================================================================
+       2. KARTEN & STERNENHIMMEL AUFBAUEN
+       ===================================================================== */
+    function baueZooSeite() {
+        var grid = document.getElementById('zoo-grid');
+        var tiere = window.KrabblerTiere || [];
+        var beschreibungen = window.ZOO_BESCHREIBUNGEN || {};
+
+        if (grid) {
+            tiere.forEach(function (tier, index) {
+                var karte = document.createElement('div');
+                karte.className = 'tier-karte';
+                var text = beschreibungen[tier.name] || 'Krabbelt neugierig über den Bildschirm und reagiert auf Berührung.';
+                karte.innerHTML =
+                    '<div class="vorschau-box">' + tier.svg + '</div>' +
+                    '<h2 class="tier-name">' + tier.name + '</h2>' +
+                    '<p class="tier-info">' + text + '</p>' +
+                    '<button type="button" class="btn-start" onclick="starteTier(' + index + ')">Jetzt loslassen</button>';
+                grid.appendChild(karte);
+            });
+        }
+
+        // 75 funkelnde Sterne für die Kulisse "Sternennacht" erzeugen
+        var himmel = document.getElementById('nacht-himmel');
+        if (himmel) {
+            for (var i = 0; i < 75; i++) {
+                var stern = document.createElement('div');
+                stern.className = 'stern-punkt';
+                var groesse = 1.5 + Math.random() * 2.5;
+                stern.style.width = groesse + 'px';
+                stern.style.height = groesse + 'px';
+                stern.style.left = (Math.random() * 100) + '%';
+                stern.style.top = (Math.random() * 65) + '%';
+                stern.style.animationDelay = (Math.random() * 3) + 's';
+                himmel.appendChild(stern);
+            }
+        }
+    }
+
+    /* =====================================================================
+       3. TIER-, GRUPPEN- & WELT-STEUERUNG (auch für floating-menu.js)
+       ===================================================================== */
+    function starteTier(index) {
+        if (typeof window.starteKrabblerTier === 'function') {
+            window.starteKrabblerTier(index, true);
+        }
+    }
+
+    function zufallsTierStarten() {
+        var tiere = window.KrabblerTiere || [];
+        if (!tiere.length) return;
+        starteTier(Math.floor(Math.random() * tiere.length));
+    }
+
+    function zooParadeStarten() {
+        var tiere = window.KrabblerTiere || [];
+        tiere.forEach(function (_, index) {
+            var timerId = setTimeout(function () {
+                starteTier(index);
+            }, index * 550);
+            paradeTimerIds.push(timerId);
+        });
+    }
+
+/*
+    function weltWechseln(welt) {
+        // Zuerst alle Welt-Klassen entfernen, damit immer genau eine Kulisse aktiv ist
+        WELT_KLASSEN.forEach(function (klasse) {
+            document.body.classList.remove(klasse);
+        });
+
+        if (welt && welt !== 'sommer') {
+            document.body.classList.add(welt + 'modus');
+        }
+
+        var weltSelect = document.getElementById('welt-auswahl');
+        if (weltSelect) weltSelect.value = welt || 'sommer';
+    }
+*/
+
+
+/*
+var WELT_KLASSEN_MAP = {
+    sommer: null,
+    nacht: 'nachtmodus',
+    urwald: 'urwaldmodus',
+    lappland: 'lapplandmodus',
+    tiefsee: 'tiefseemodus',
+    weltraum: 'weltraummodus',
+    western: 'westernmodus',
+    weihnachten: 'weihnachtsmodus' // Passend zu weihnachten-kulisse.js
+};
+*/
+function weltWechseln(welt) {
+    var weltKeys = Object.keys(WELTEN_KONFIG);
+
+    // 1. Alle bekannten Kulissen-Klassen sauber entfernen
+    weltKeys.forEach(function (key) {
+        var klasse = WELTEN_KONFIG[key].klasse;
+        if (klasse) {
+            document.body.classList.remove(klasse);
+        }
+    });
+
+    // Sicherheitsnetz: falls aus früheren Tests noch "weihnachtenmodus" klebt
+    document.body.classList.remove('weihnachtenmodus');
+
+    // 2. Ziel-Welt prüfen (bei Unbekanntem sauber auf Sommer zurückfallen)
+    var zielKey = Object.prototype.hasOwnProperty.call(WELTEN_KONFIG, welt) ? welt : 'sommer';
+    var neueKlasse = WELTEN_KONFIG[zielKey].klasse;
+
+    if (neueKlasse) {
+        document.body.classList.add(neueKlasse);
+    }
+
+    // 3. Dropdown-Auswahl mit der aktiven Welt synchron halten
+    var weltSelect = document.getElementById('welt-auswahl');
+    if (weltSelect) {
+        weltSelect.value = zielKey;
+    }
+}
+
+
+/* vor Umbau neue Welten 
+function weltWechseln(welt) {
+    // 1. Zuerst alle bekannten Kulissen-Klassen entfernen
+    Object.keys(WELT_KLASSEN_MAP).forEach(function (key) {
+        var klasse = WELT_KLASSEN_MAP[key];
+        if (klasse) document.body.classList.remove(klasse);
+    });
+
+    // 2. Gewünschte Kulisse aktivieren (Fallback auf 'sommer')
+    var zielKey = WELT_KLASSEN_MAP[welt] !== undefined ? welt : 'sommer';
+    var neueKlasse = WELT_KLASSEN_MAP[zielKey];
+    if (neueKlasse) {
+        document.body.classList.add(neueKlasse);
+    }
+
+    // 3. Dropdown synchron halten, falls von außen/Menü gewechselt wurde
+    var weltSelect = document.getElementById('welt-auswahl');
+    if (weltSelect) weltSelect.value = zielKey;
+}
+*/
+
+    function schneeEinschalten() {
+        if (schneeTimer) return;
+        var btn = document.getElementById('btn-schnee');
+        var container = document.getElementById('schnee-container');
+        if (!container) return;
+
+        if (btn) btn.textContent = '❄️ Schnee aus';
+        schneeTimer = setInterval(function () {
+            var flocke = document.createElement('div');
+            flocke.className = 'schneeflocke';
+            var d = 3 + Math.random() * 5;
+            var dauer = 4 + Math.random() * 4;
+            flocke.style.width = d + 'px';
+            flocke.style.height = d + 'px';
+            flocke.style.left = (Math.random() * 100) + '%';
+            flocke.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+            flocke.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+            flocke.style.animationDuration = dauer + 's';
+            container.appendChild(flocke);
+            setTimeout(function () { flocke.remove(); }, dauer * 1000);
+        }, 140);
+    }
+
+    function schneeAusschalten() {
+        if (!schneeTimer) return;
+        clearInterval(schneeTimer);
+        schneeTimer = null;
+        var btn = document.getElementById('btn-schnee');
+        if (btn) btn.textContent = '❄️ Schnee an';
+    }
+
+    function schneeUmschalten() {
+        if (schneeTimer) schneeAusschalten();
+        else schneeEinschalten();
+    }
+
+    function nachtModusUmschalten() {
+        var istSchonNacht = document.body.classList.contains('nachtmodus');
+        weltWechseln(istSchonNacht ? 'sommer' : 'nacht');
+    }
+
+    function wieseUmschalten() {
+        var wiese = document.getElementById('zoo-wiese-container');
+        var btn = document.getElementById('btn-wiese');
+        if (!wiese) return;
+        wiese.style.transition = 'opacity 0.4s ease';
+        var istVersteckt = wiese.dataset.versteckt === 'true';
+        wiese.style.opacity = istVersteckt ? '1' : '0';
+        wiese.dataset.versteckt = istVersteckt ? 'false' : 'true';
+        if (btn) btn.textContent = istVersteckt ? '🌱 Wiese ausblenden' : '🌱 Wiese einblenden';
+    }
+
+    function alleAufraeumen() {
+        // Geplante Parade-Starts abbrechen, damit nichts nachläuft
+        while (paradeTimerIds.length) {
+            clearTimeout(paradeTimerIds.pop());
+        }
+        if (typeof window.stoppeAlleKrabbler === 'function') {
+            window.stoppeAlleKrabbler();
+        } else {
+            document.querySelectorAll('#web-krabbler-stage').forEach(function (el) {
+                el.innerHTML = '';
+            });
+        }
+    }
+
+    function gruppeAuswaehlen(selectEl) {
+        var wahl = selectEl.value;
+        if (!wahl) return;
+
+        if (wahl === 'parade') {
+            zooParadeStarten();
+        } else if (GRUPPEN_KONFIG[wahl]) {
+            var gruppe = GRUPPEN_KONFIG[wahl];
+            weltWechseln(gruppe.welt);
+            if (gruppe.schnee) schneeEinschalten();
+            if (typeof window.starteKrabblerGruppe === 'function') {
+                window.starteKrabblerGruppe(gruppe.namen, { welt: gruppe.welt, schnee: gruppe.schnee });
+            }
+        }
+
+        // Auswahlfeld zurücksetzen, damit dieselbe Gruppe erneut gewählt werden kann
+        selectEl.value = '';
+    }
+
+    // Für Inline-onclick-Attribute und floating-menu.js bereitstellen
+    window.starteTier = starteTier;
+    window.zufallsTierStarten = zufallsTierStarten;
+    window.zooParadeStarten = zooParadeStarten;
+    window.weltWechseln = weltWechseln;
+    window.schneeEinschalten = schneeEinschalten;
+    window.schneeUmschalten = schneeUmschalten;
+    window.nachtModusUmschalten = nachtModusUmschalten;
+    window.wieseUmschalten = wieseUmschalten;
+    window.alleAufraeumen = alleAufraeumen;
+    window.gruppeAuswaehlen = gruppeAuswaehlen;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', baueZooSeite);
+    } else {
+        baueZooSeite();
+    }
+})();
+
+</script>
+</body>
+</html>

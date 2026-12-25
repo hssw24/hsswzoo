@@ -6,6 +6,17 @@
      Schlüssel = exakter "name" aus window.KrabblerTiere
      ===================================================================== */
   window.ZOO_BESCHREIBUNGEN = {
+      /* =====================================================================
+      
+       WÜSTEN-SKORPIONE (alle 4 Varianten) & WÜSTEN-GECKO
+       ===================================================================== */
+    'Wüsten-Skorpion': 'Krabbelt über den heißen Wüstensand und zuckt beim Antippen blitzschnell mit dem Giftstachel.',
+    'Wüsten-Skorpion (Rückwärts)': 'Ein kleines Easter-Egg für Aufmerksame: läuft im Seitenprofil rückwärts – ganz wie ein Skorpion, der den Rückzug antritt – und sticht bei Berührung.',
+    'Wüsten-Skorpion (Vorwärts)': 'Marschiert brav mit den Scheren voran über die Dünen und lässt beim Antippen den Stachel schnellen.',
+    'Wüsten-Skorpion (UV-Türkis)': 'Leuchtet im kühlen Neon-Türkis wie unter Schwarzlicht und zuckt bei Fingertipp mit rotglühendem Stachel.',
+
+    'Wüsten-Gecko': 'Flitzt als flinker Dreier-Trupp über den Sand – extrem schreckhaft, sobald man ihn antippt!',
+
     'Weltraum-Rakete': 'Saust mit flackerndem Feuerstrahl durch den Kosmos und zündet beim Antippen den Turbo!',
     'Mond-Alien': 'Hüpft mit drei Beinchen über den Mondboden und funkt beim Antippen „Beep-Borp!“ mit seinen Antennen.',
     'Astronaut': 'Schwebt schwerelos durch den Kosmos – tippe ihn an für einen Schwerelosigkeits-Salto!',

@@ -23,6 +23,20 @@
         <button type="button" class="btn-random" onclick="zufallsTierStarten()">🎲 Zufalls-Tier</button>
 
         <!-- Auswahlfeld für Kulissen / Hintergründe -->
+ 
+ <select id="welt-auswahl" class="zoo-select welt-select" onchange="weltWechseln(this.value)">
+    <option value="sommer">☀️ Sommerhimmel</option>
+    <option value="nacht">🌙 Sternennacht</option>
+    <option value="urwald">🌴 Urwald-Lichtung</option>
+    <option value="lappland">🏔️❄️ Lappland (Blaueis)</option>
+    <option value="tiefsee">🌊🐠 Tiefsee-Ozean</option>
+    <option value="weltraum">🚀👽 Weltraum & Mond</option>
+    <option value="wueste">🏜️🌵 Wüste</option>
+    <option value="western">🤠🌵 Wilder Westen</option>
+    <option value="weihnachten">🎄✨ Heiligabend (Interaktiver Baum)</option>
+</select>
+      
+<!--
         <select id="welt-auswahl" class="zoo-select welt-select" onchange="weltWechseln(this.value)">
             <option value="sommer">☀️ Sommerhimmel</option>
             <option value="nacht">🌙 Sternennacht</option>
@@ -32,9 +46,20 @@
             <option value="weltraum">🚀👽 Weltraum & Mond</option>
             <option value="western">🤠🌵 Wilder Westen</option>
             <option value="weihnachten">🎄✨ Heiligabend (Interaktiver Baum)</option>
+            <option value="wueste">🤠🌵 Wüste</option>
+
         </select>
+-->
 
         <!-- Auswahlfeld für Tier-Gruppen & Paraden (schalten auf Wunsch auch den Hintergrund um) -->
+<!--   
+<select id="gruppen-auswahl" class="zoo-select" onchange="gruppeAuswaehlen(this)">
+    <!-- ... bestehende Einträge ... 
+    <option value="wueste">🏜️🦂 Wüsten-Expedition</option>
+    <option value="western">🤠🐍 Wilder Westen</option>
+</select>
+-->
+
         <select id="gruppen-auswahl" class="zoo-select" onchange="gruppeAuswaehlen(this)">
             <option value="">🎪 Gruppen & Parade ...</option>
             <option value="parade">🎪 Zoo-Parade (Alle!)</option>
@@ -47,6 +72,8 @@
             <option value="tiefsee">🌊🐙 Tiefsee-Expedition</option>
             <option value="weltraum">🛸👽 Weltraum-Mission</option>
             <option value="western">🤠🐍 Wilder Westen</option>
+            <option value="wueste">🏜️🦂 Wüsten-Expedition</option>
+
         </select>
 
         <button type="button" id="btn-schnee" class="btn-tool" onclick="schneeUmschalten()">❄️ Schnee an</button>
@@ -146,12 +173,26 @@
 
 <script src=""></script>
 <script src=""></script>
-<script src=""></script>
-<script src=""></script>
-<script src=""></script>
+<script src="wueste-kulisse.js"></script>
+<script src="tier-skorpion.js"></script>
+<script src="tier-gecko.js"></script>-->
+
+<!-- Bei den Kulissen -->
+<script src="wueste-kulisse.js"></script>
+
+<!-- Bei den Tieren -->
+<script src="tier-skorpion.js"></script>
+<script src="tier-skorpion-rueckwaerts.js"></script>
+<script src="tier-skorpion-vorwaerts.js"></script>
+<script src="tier-skorpion-blau.js"></script>
+
+<script src="tier-gecko.js"></script>
+
+<!-- Erst danach das schwebende Menü -->
+<script src="floating-menu.js"></script>
 
 
--->
+
 <script>
 (function () {
     'use strict';
@@ -163,57 +204,99 @@
     var paradeTimerIds = [];
     var WELT_KLASSEN = [
         'nachtmodus', 'urwaldmodus', 'lapplandmodus',
-        'tiefseemodus', 'weltraummodus', 'westernmodus', 'weihnachtsmodus'
+        'tiefseemodus', 'weltraummodus', 'westernmodus', 'weihnachtsmodus', 'wuestenmodus'
     ];
 
-    /* Zentrale Gruppen-Definition: Tiere + optionaler Hintergrund + Schnee */
-    var GRUPPEN_KONFIG = {
-        haustiere: {
-            namen: ['Bretone', 'Schwarze Katze', 'Weiße Glückskatze', 'Spitzmaus'],
-            welt: 'sommer',
-            schnee: false
-        },
-        krabbler: {
-            namen: ['Spinne', 'Kugelspinne', 'Kreuzspinne', 'Vogelspinne', 'Kakerlake'],
-            welt: 'sommer',
-            schnee: false
-        },
-        afrika: {
-            namen: ['Giraffe', 'Elefant', 'Löwe'],
-            welt: 'sommer',
-            schnee: false
-        },
-        weihnacht: {
-            namen: ['Banksy-Mädchen', 'Weihnachtsmann', 'Bretone', 'Schwarze Katze', 'Weiße Glückskatze'],
-            welt: 'weihnachten',
-            schnee: true
-        },
-        tiefsee: {
-            namen: ['Oktopus', 'Clownfische', 'Leucht-Qualle', 'Leucht-Qualle1', 'Leucht-Qualle2', 'Meeresschildkröte'],
-            welt: 'tiefsee',
-            schnee: false
-        },
-        urwald: {
-            namen: ['Tarzan', 'Jane', 'Cheeta', 'Schimpanse', 'Löwe', 'Elefant', 'Giraffe'],
-            welt: 'urwald',
-            schnee: false
-        },
-        lappland: {
-            namen: ['Elch', 'Rentier', 'Schneefuchs', 'Eisbär', 'Kaiserpinguin'],
-            welt: 'lappland',
-            schnee: true
-        },
-        weltraum: {
-            namen: ['Mond-Alien', 'Astronaut', 'UFO', 'Weltraum-Rakete', 'Raumstation ISS', 'Fliegende Hexe'],
-            welt: 'weltraum',
-            schnee: false
-        },
-        western: {
-            namen: ['Cowboy', 'Klapperschlange', 'Vogelspinne'],
-            welt: 'western',
-            schnee: false
-        }
-    };
+/* =====================================================================
+   ZENTRALE WELT-KONFIGURATION (Single Source of Truth)
+   Schlüssel = Wert aus <select id="welt-auswahl">
+   klasse    = exakte CSS-Klasse auf <body>, die die Kulisse einblendet
+   ===================================================================== */
+var WELTEN_KONFIG = {
+    sommer:      { klasse: null },
+    nacht:       { klasse: 'nachtmodus' },
+    urwald:      { klasse: 'urwaldmodus' },
+    lappland:    { klasse: 'lapplandmodus' },
+    tiefsee:     { klasse: 'tiefseemodus' },
+    weltraum:    { klasse: 'weltraummodus' },
+    western:     { klasse: 'westernmodus' },
+    weihnachten: { klasse: 'weihnachtsmodus' },
+    wueste:      { klasse: 'wuestenmodus' }
+};
+
+
+
+/*
+var WELTEN_KONFIG = {
+    sommer:      { klasse: null },
+    nacht:       { klasse: 'nachtmodus' },
+    urwald:      { klasse: 'urwaldmodus' },
+    lappland:    { klasse: 'lapplandmodus' },
+    tiefsee:     { klasse: 'tiefseemodus' },
+    weltraum:    { klasse: 'weltraummodus' },
+    western:     { klasse: 'westernmodus' },
+    weihnachten: { klasse: 'weihnachtsmodus' }, // Passend zu weihnachten-kulisse.js
+    wueste: { klasse: 'wuestenmodus' } 
+
+    
+};
+*/
+
+/* Gruppen verweisen nur noch auf denselben Welt-Schlüssel wie das Dropdown */
+var GRUPPEN_KONFIG = {
+    haustiere: {
+        namen: ['Bretone', 'Schwarze Katze', 'Weiße Glückskatze', 'Spitzmaus'],
+        welt: 'sommer',
+        schnee: false
+    },
+    krabbler: {
+        namen: ['Spinne', 'Kugelspinne', 'Kreuzspinne', 'Vogelspinne', 'Kakerlake'],
+        welt: 'sommer',
+        schnee: false
+    },
+    afrika: {
+        namen: ['Giraffe', 'Elefant', 'Löwe'],
+        welt: 'sommer',
+        schnee: false
+    },
+    weihnacht: {
+        namen: ['Banksy-Mädchen', 'Weihnachtsmann', 'Bretone', 'Schwarze Katze', 'Weiße Glückskatze'],
+        welt: 'weihnachten',
+        schnee: true
+    },
+    tiefsee: {
+        namen: ['Oktopus', 'Clownfische', 'Leucht-Qualle', 'Leucht-Qualle1', 'Leucht-Qualle2', 'Meeresschildkröte'],
+        welt: 'tiefsee',
+        schnee: false
+    },
+    urwald: {
+        namen: ['Tarzan', 'Jane', 'Cheeta', 'Schimpanse', 'Löwe', 'Elefant', 'Giraffe'],
+        welt: 'urwald',
+        schnee: false
+    },
+    lappland: {
+        namen: ['Elch', 'Rentier', 'Schneefuchs', 'Eisbär', 'Kaiserpinguin'],
+        welt: 'lappland',
+        schnee: true
+    },
+    weltraum: {
+        namen: ['Mond-Alien', 'Astronaut', 'UFO', 'Weltraum-Rakete', 'Raumstation ISS', 'Fliegende Hexe'],
+        welt: 'weltraum',
+        schnee: false
+    },
+    western: {
+        namen: ['Cowboy', 'Klapperschlange', 'Vogelspinne'],
+        welt: 'western',
+        schnee: false
+    },
+    wueste: {
+        namen: [ 'Wüsten-Skorpion', 'Wüsten-Skorpion (Vorwärts)', 'Wüsten-Skorpion (Rückwärts)', 'Wüsten-Skorpion (UV-Türkis)', 'Wüsten-Gecko', 'Vogelspinne'],
+        welt: 'wueste',
+        schnee: false
+    }
+};
+
+
 
     /* =====================================================================
        2. KARTEN & STERNENHIMMEL AUFBAUEN
@@ -279,19 +362,36 @@
         });
     }
 
-    function weltWechseln(welt) {
-        // Zuerst alle Welt-Klassen entfernen, damit immer genau eine Kulisse aktiv ist
-        WELT_KLASSEN.forEach(function (klasse) {
+
+function weltWechseln(welt) {
+    var weltKeys = Object.keys(WELTEN_KONFIG);
+
+    // 1. Alle bekannten Kulissen-Klassen sauber entfernen
+    weltKeys.forEach(function (key) {
+        var klasse = WELTEN_KONFIG[key].klasse;
+        if (klasse) {
             document.body.classList.remove(klasse);
-        });
-
-        if (welt && welt !== 'sommer') {
-            document.body.classList.add(welt + 'modus');
         }
+    });
 
-        var weltSelect = document.getElementById('welt-auswahl');
-        if (weltSelect) weltSelect.value = welt || 'sommer';
+    // Sicherheitsnetz: falls aus früheren Tests noch "weihnachtenmodus" klebt
+    document.body.classList.remove('weihnachtenmodus');
+
+    // 2. Ziel-Welt prüfen (bei Unbekanntem sauber auf Sommer zurückfallen)
+    var zielKey = Object.prototype.hasOwnProperty.call(WELTEN_KONFIG, welt) ? welt : 'sommer';
+    var neueKlasse = WELTEN_KONFIG[zielKey].klasse;
+
+    if (neueKlasse) {
+        document.body.classList.add(neueKlasse);
     }
+
+    // 3. Dropdown-Auswahl mit der aktiven Welt synchron halten
+    var weltSelect = document.getElementById('welt-auswahl');
+    if (weltSelect) {
+        weltSelect.value = zielKey;
+    }
+}
+
 
     function schneeEinschalten() {
         if (schneeTimer) return;
