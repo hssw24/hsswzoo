@@ -6,6 +6,11 @@
      Schlüssel = exakter "name" aus window.KrabblerTiere
      ===================================================================== */
   window.ZOO_BESCHREIBUNGEN = {
+    'Großer Wüstenfalke': 'Zieht seine Kreise über den Dünen und startet beim Antippen einen schwungvollen Sturzflug-Looping.',
+    'Kleiner Wüstenfalke': 'Ziehen zu dritt ihre Kreise über den Dünen und starten beim Antippen schwungvolle Sturzflug-Loopings.',
+    'Sandwirbel': 'Wirbelt als kleiner Staubteufel über den Sand – ein Tipp entfacht eine kräftige Wirbelböe.',
+    'Wüsten-Kaktus': 'Wandert gemächlich durch die Hitze und lässt beim Antippen eine leuchtende Blüte aufpoppen.',
+
       /* =====================================================================
       
        WÜSTEN-SKORPIONE (alle 4 Varianten) & WÜSTEN-GECKO
