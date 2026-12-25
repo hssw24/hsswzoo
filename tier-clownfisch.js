@@ -1,7 +1,7 @@
 window.KrabblerTiere = window.KrabblerTiere || [];
 
 (function() {
-    const FISCH_ANZAHL = 4;
+    const FISCH_ANZAHL = 12;
     const FISCH_GROESSE = 48;
     const FISCH_TEMPO = 95;
 

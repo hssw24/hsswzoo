@@ -1,7 +1,7 @@
 window.KrabblerTiere = window.KrabblerTiere || [];
 
 (function() {
-    const QUALLE_GROESSE = 98;//68
+    const QUALLE_GROESSE = 108;//68
     const QUALLE_TEMPO = 24;//44
 
     const style = document.createElement('style');
@@ -33,7 +33,7 @@ window.KrabblerTiere = window.KrabblerTiere || [];
     ].join('');
 
     window.KrabblerTiere.push({
-        name: 'Leucht-Qualle1',
+        name: 'Große Leucht-Qualle',
         groesse: QUALLE_GROESSE,
         tempo: QUALLE_TEMPO,
         panikTempo: 160,

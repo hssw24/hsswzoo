@@ -28,9 +28,9 @@
     'UFO': 'Zieht mit bunten Lichtern über den Himmel und aktiviert bei Berührung seinen grünen Traktorstrahl.',
 
     'Clownfische': 'Flitzen als munterer Vierer-Schwarm durchs Riff und blubbern fröhlich bei Berührung.',
-    'Leucht-Qualle': 'Schwebt pulsierend durch die Tiefsee – tippe sie an, damit sie leuchtend türkis erstrahlt!',
-    'Leucht-Qualle1': 'Schwebt pulsierend durch die Tiefsee – tippe sie an, damit sie leuchtend türkis erstrahlt!',
-    'Leucht-Qualle2': 'Schwebt pulsierend durch die Tiefsee – tippe sie an, damit sie leuchtend türkis erstrahlt!',
+    'Leucht-Qualle': 'Schwebt pulsierend durch die Tiefsee – tippe sie an, damit sie leuchtend türkis strahlt!',
+    'Große Leucht-Qualle': 'Schwebt pulsierend durch die Tiefsee – tippe sie an, damit sie leuchtend türkis strahlt!',
+    'Echte Leucht-Qualle': 'Schwebt pulsierend durch die Tiefsee – tippe sie an, damit sie leuchtend türkis erstrahlt!',
     'Meeresschildkröte': 'Gleitet mit ruhigen Flossenschlägen durch den Ozean und legt beim Antippen einen Turbo ein.',
 
     'Elch': 'Schreitet mit breitem Schaufelgeweih durch den Schnee – schnaubt bei Berührung weiße Atemwölkchen aus!',
@@ -73,6 +73,7 @@
     'Maulwurf': 'Wuselt mit rosa Schaufelpfoten durchs Gras und gräbt sich beim Antippen in einen Hügel ein.',
     'Oktopus': 'Schwebt mit acht Tentakeln umher – stößt bei Berührung eine dunkle Tintenwolke aus!',
     'Honigbiene': 'Schwirrt fleißig mit blitzschnellem Flügelschlag über die Seite und saust davon.',
+    'Fette Biene': 'Schwirrt langsam mit schnellem Flügelschlag durch Buchholz und saust davon.',
     'Weihnachtsmann': 'Fliegt mit Rudolph und Goldstaub-Spur über den Himmel – wirft Geschenke am Fallschirm ab!'
   };
 })();

@@ -54,7 +54,7 @@ window.KrabblerTiere = window.KrabblerTiere || [];
     ].join('');
 
     window.KrabblerTiere.push({
-        name: 'Leucht-Qualle2',
+        name: 'Echte Leucht-Qualle',
         groesse: QUALLE_GROESSE,
         tempo: QUALLE_TEMPO,
         panikTempo: 160,
