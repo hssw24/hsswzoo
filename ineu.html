@@ -198,6 +198,8 @@
     /* =====================================================================
        1. VARIABLEN & GRUPPEN-KONFIGURATION (alles gesammelt am Anfang)
        ===================================================================== */
+    var SCROLL_VERZOEGERUNG_MS = 220;
+
     var schneeTimer = null;
     var paradeTimerIds = [];
     var WELT_KLASSEN = [
@@ -470,7 +472,54 @@ function weltWechseln(welt) {
             if (typeof window.starteKrabblerGruppe === 'function') {
                 window.starteKrabblerGruppe(gruppe.namen, { welt: gruppe.welt, schnee: gruppe.schnee });
             }
+            if (gruppe.welt && gruppe.welt !== 'sommer') {
+                zumKulissenBlickScrollen();
+            }
         }
+
+        // Auswahlfeld zurücksetzen, damit dieselbe Gruppe erneut gewählt werden kann
+        selectEl.value = '';
+    }
+
+/*
+    function gruppeAuswaehlen(selectEl) {
+        var wahl = selectEl.value;
+        if (!wahl) return;
+
+        if (wahl === 'parade') {
+            zooParadeStarten();
+        } else if (GRUPPEN_KONFIG[wahl]) {
+            var gruppe = GRUPPEN_KONFIG[wahl];
+            weltWechseln(gruppe.welt);
+            if (gruppe.schnee) schneeEinschalten();
+            if (typeof window.starteKrabblerGruppe === 'function') {
+                window.starteKrabblerGruppe(gruppe.namen, { welt: gruppe.welt, schnee: gruppe.schnee });
+                
+            }
+        }
+
+    }
+
+*/
+
+    function zumKulissenBlickScrollen() {
+        var zielY = Math.max(
+            document.documentElement.scrollHeight,
+            document.body.scrollHeight
+        );
+
+        setTimeout(function () {
+            try {
+                window.scrollTo({
+                    top: zielY,
+                    behavior: 'smooth'
+                });
+            } catch (e) {
+                window.scrollTo(0, zielY);
+            }
+        }, SCROLL_VERZOEGERUNG_MS);
+
+
 
         // Auswahlfeld zurücksetzen, damit dieselbe Gruppe erneut gewählt werden kann
         selectEl.value = '';
