@@ -1,0 +1,226 @@
+/* =====================================================================
+   ZOO-STYLES.CSS
+   Zentrale Gestaltung für den Interaktiven Bildschirm-Zoo.
+   Wird in ineu.html über <link rel="stylesheet" href="zoo-styles.css"> geladen.
+   ===================================================================== */
+
+:root {
+  --bg: #f4f7f6;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(255, 255, 255, 0.85);
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #10b981;
+  --accent-hover: #059669;
+}
+
+/* Farbvariablen, wenn der Nachtmodus (Klasse "nachtmodus" auf <body>) aktiv ist */
+body.nachtmodus {
+  --bg: #0b132b;
+  --card: rgba(28, 37, 65, 0.75);
+  --card-border: rgba(111, 255, 233, 0.18);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+body {
+  margin: 0;
+  /* Unten genug Platz lassen, damit die Wiese und Tiere nicht alles verdecken */
+  padding: 24px 16px 170px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.6s ease, color 0.5s ease;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.85rem;
+}
+
+p.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Sternenhimmel & Vollmond (nur sichtbar, wenn body.nachtmodus gesetzt ist) */
+#nacht-himmel {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  overflow: hidden;
+}
+
+body.nachtmodus #nacht-himmel {
+  opacity: 1;
+}
+
+.vollmond {
+  position: absolute;
+  top: 32px;
+  right: 8%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef9c3, #fde047 65%, #eab308 100%);
+  box-shadow: 0 0 35px 10px rgba(253, 224, 71, 0.35);
+}
+
+.stern-punkt {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: sternFunkeln 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes sternFunkeln {
+  from { opacity: 0.25; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1.2); }
+}
+
+/* Schneefall-Ebene: liegt über dem Hintergrund, aber unter den Tieren */
+#schnee-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.schneeflocke {
+  position: absolute;
+  top: -15px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+  animation: schneeFallen linear forwards;
+}
+
+@keyframes schneeFallen {
+  to { transform: translateY(105vh) translateX(var(--drift)); }
+}
+
+/* Werkzeugleiste & Buttons */
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.15s, box-shadow 0.15s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-random { background-color: #3b82f6; color: white; }
+.btn-random:hover { background-color: #2563eb; }
+
+.btn-parade { background-color: #8b5cf6; color: white; }
+.btn-parade:hover { background-color: #7c3aed; }
+
+.btn-tool { background-color: rgba(226, 232, 240, 0.9); color: #1e293b; }
+.btn-tool:hover { background-color: #cbd5e1; }
+
+body.nachtmodus .btn-tool {
+  background-color: rgba(51, 65, 85, 0.85);
+  color: #f8fafc;
+}
+
+.zoo-select {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: #8b5cf6;
+  color: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.zoo-select:hover { background-color: #7c3aed; }
+.welt-select { background-color: #0284c7; }
+.welt-select:hover { background-color: #0369a1; }
+
+/* Unauffälliger Seitenzähler unter der Toolbar */
+.zaehler-box {
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0.75;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Kartenraster für alle Tiere */
+.zoo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.tier-karte {
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--card-border);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.vorschau-box {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  background: rgba(248, 250, 252, 0.85);
+  border-radius: 50%;
+  padding: 10px;
+}
+
+.vorschau-box svg {
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+}
+
+.tier-name { font-size: 1.12rem; font-weight: 700; margin: 0 0 6px; }
+.tier-info { font-size: 0.84rem; color: var(--muted); margin: 0 0 16px; line-height: 1.4; flex-grow: 1; }
+.btn-start { width: 100%; background-color: var(--accent); color: white; }
+.btn-start:hover { background-color: var(--accent-hover); }
+
